@@ -1,0 +1,46 @@
+name: corestack_monorepo
+
+packages:
+  - apps/**
+  - packages/**
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    exec: flutter analyze .
+    description: Run dart analyzer in all packages.
+
+  test:
+    exec: flutter test --no-pub
+    description: Run tests in all packages.
+    select-package:
+      dir-exists:
+        - test
+
+  clean:
+    exec: flutter clean
+    description: Clean all packages.
+
+  get:
+    exec: flutter pub get
+    description: Get dependencies in all packages.
+
+  build:runner:
+    exec: flutter pub run build_runner build --delete-conflicting-outputs
+    description: Run build_runner in all packages.
+    select-package:
+      depends-on:
+        - build_runner
+
+  gen:models:
+    exec: flutter pub run build_runner build --delete-conflicting-outputs
+    description: Run build_runner in models package.
+    select-package:
+      scope: shared_models
+
+  upgrade:
+    exec: flutter pub upgrade
+    description: Upgrade dependencies in all packages.

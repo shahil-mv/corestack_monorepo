@@ -1,0 +1,10 @@
+name: corestack_monorepo
+description: "A production-ready CoreStack Monorepo."
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: ^3.10.4
+
+dev_dependencies:
+  melos: ^5.0.0

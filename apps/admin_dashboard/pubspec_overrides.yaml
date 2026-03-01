@@ -1,0 +1,12 @@
+# melos_managed_dependency_overrides: core_auth,core_network,core_ui,core_utils,shared_models
+dependency_overrides:
+  core_auth:
+    path: ../../packages/core_auth
+  core_network:
+    path: ../../packages/core_network
+  core_ui:
+    path: ../../packages/core_ui
+  core_utils:
+    path: ../../packages/core_utils
+  shared_models:
+    path: ../../packages/shared_models
